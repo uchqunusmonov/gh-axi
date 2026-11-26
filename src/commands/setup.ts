@@ -1,8 +1,10 @@
 import { AxiError, installSessionStartHooks } from "axi-sdk-js";
+import { installJcodeSessionStartHook } from "../jcodeHooks.js";
 import { renderHelp, renderOutput } from "../toon.js";
 
 export const SETUP_HELP = `usage: gh-axi setup hooks
 Install or repair agent SessionStart hooks for gh-axi ambient context.
+integrations: Claude Code, Codex, OpenCode, Jcode
 
 examples:
   gh-axi setup hooks
@@ -16,9 +18,10 @@ export async function setupCommand(args: string[]): Promise<string> {
   }
 
   installSessionStartHooks();
+  installJcodeSessionStartHook();
 
   return renderOutput([
-    "hooks:\n  status: installed\n  integrations: Claude Code, Codex, OpenCode",
+    "hooks:\n  status: installed\n  integrations: Claude Code, Codex, OpenCode, Jcode",
     renderHelp([
       "Restart your agent session to receive gh-axi ambient context",
     ]),

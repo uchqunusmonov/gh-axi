@@ -53,7 +53,7 @@ The skill is not a user-facing slash command (`user-invocable: false`).
 Its frontmatter also includes Hermes Agent metadata (`metadata.hermes`) so Hermes can categorize it as a `devops` skill for GitHub, git, CI, pull requests, releases, and projects.
 Just ask for anything that touches GitHub - filing issues, reviewing PRs, checking CI runs, cutting releases, managing Projects boards, or managing GitHub Actions secrets and variables - and the agent loads the skill on its own when it recognizes the task.
 
-`-g` installs the skill for all projects (`~/.claude/skills/`, for example); drop it to install for the current project only (`.claude/skills/`).
+`-g` installs the skill for all projects (`~/.claude/skills/` or `~/.jcode/skills/`, for example); drop it to install for the current project only (`.claude/skills/` or `.jcode/skills/`). For Jcode, you can also copy `skills/gh-axi/` directly into `~/.jcode/skills/gh-axi/` (or `$JCODE_HOME/skills/gh-axi/`).
 
 ## Other Ways to Install
 
@@ -78,7 +78,8 @@ npm install -g gh-axi
 gh-axi setup hooks
 ```
 
-This installs a `SessionStart` hook for **Claude Code**, **Codex**, and **OpenCode** that surfaces the current repo state and usage guidance at the start of each session.
+This installs a `SessionStart` hook for **Claude Code**, **Codex**, **OpenCode**, and **Jcode** that surfaces the current repo state and usage guidance at the start of each session.
+For Jcode, it updates `[hooks].session_start` in `$JCODE_HOME/config.toml` (default `~/.jcode/config.toml`) while preserving existing hooks and settings.
 **Restart your agent session after running this** so the new hook takes effect.
 For global installs, run `gh-axi update --check` to see whether a newer release is available, or `gh-axi update` to upgrade.
 
